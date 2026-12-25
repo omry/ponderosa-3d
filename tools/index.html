@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/img/favicon-v2.svg"><meta name="robots" content="noindex, nofollow, noarchive"><title>Ponderosa in 3D</title>
+<style>
+:root{color-scheme:dark}body{margin:0;min-height:100vh;background:linear-gradient(180deg,#111827 0%,#0f172a 48%,#070d19 100%);color:#d9e2ef;font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}main{width:min(1120px,calc(100% - 2rem));margin:0 auto;padding:2.5rem 0 4rem}h1{color:#f8fafc;margin:0 0 .4rem;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15}p{margin:.2rem 0;max-width:44rem}
+.row{margin-top:2rem;display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}.card{display:block;color:inherit;text-decoration:none;border:1px solid #e2e8f02e;border-radius:8px;background:#1e293bd1;overflow:hidden}.card:hover,.card:focus-visible{border-color:#60a5fa;outline:none}.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.card div{padding:.9rem 1.1rem 1.1rem}.card strong{color:#f8fafc;font-size:1.1rem}
+</style></head><body><main><h1>Ponderosa in 3D</h1><p>Each date is a separate walk through the site, made from a phone video. Open one to look around.</p><div id="list"></div></main>
+<script>
+// With a password the files are encrypted and window.unlock opens them.
+const file=async(dir,n)=>{const r=await fetch(dir+n+(window.unlock?'.bin':''));if(!r.ok)throw Error(n);const b=await r.arrayBuffer();return window.unlock?unlock(dir+n+'.bin',b):b};
+file('','captures.json').then(b=>JSON.parse(new TextDecoder().decode(b))).then(all=>{const E=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e},L=document.getElementById('list');L.className='row';for(const c of all.sort((a,b)=>a.date<b.date?1:-1)){const u=c.date+'/',d=new Date(c.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});const im=E('img',{alt:''});file(u,'preview.jpg').then(b=>im.src=URL.createObjectURL(new Blob([b],{type:'image/jpeg'})));L.append(E('a',{className:'card',href:u},im,E('div',{},E('strong',{},d),E('p',{},c.text))))}}).catch(()=>{document.getElementById('list').textContent='The list could not be loaded. Reload the page.'});
+</script></body></html>

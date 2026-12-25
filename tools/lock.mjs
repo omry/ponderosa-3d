@@ -3,7 +3,7 @@
 // The small password pages go to PAGES_DIR, in the website. The encrypted files go to DATA_DIR, by default this repository.
 // Files already in DATA_DIR that hold the same content stay as they are, so an added date does not upload the old ones again.
 // Each file is AES-256-GCM: 12 random bytes, then the data and its tag. The key is PBKDF2-SHA-256 of the password.
-import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url'; const [,, from, pages, pwf, to = path.dirname(path.dirname(fileURLToPath(import.meta.url))), url = 'https://omry.github.io/construction-site-3d/'] = process.argv, C = crypto.subtle, enc = new TextEncoder(), ROUNDS = 600000;
+import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url'; const [,, from, pages, pwf, to = path.dirname(path.dirname(fileURLToPath(import.meta.url))), url = 'https://omry.github.io/ponderosa-3d/'] = process.argv, C = crypto.subtle, enc = new TextEncoder(), ROUNDS = 600000;
 const pw = fs.readFileSync(pwf, 'utf8').replace(/\r?\n$/, '').normalize('NFC'); if ([...pw].length < 12) { console.error('Use a password of at least 12 characters. Anyone can download the files and try to guess it.'); process.exit(1); }
 const gate = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'gate.html'), 'utf8'), old = path.join(pages, 'index.html'), had = fs.existsSync(old);
 const salt = had ? fs.readFileSync(old, 'utf8').match(/SALT='([0-9a-f]{32})'/)[1] : Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString('hex');
